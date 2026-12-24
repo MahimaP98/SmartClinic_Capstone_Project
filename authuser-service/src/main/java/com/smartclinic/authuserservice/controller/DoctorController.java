@@ -28,8 +28,9 @@ public class DoctorController {
         return profileService.getDoctor(userId);
     }
 
+    //doctor can update self data
     @PutMapping("/me")
-    public DoctorResponse update(@RequestHeader("X-User-Id") String callerId,
+    public DoctorResponse update(@RequestHeader("User-Id") String callerId,
                                  @Valid @RequestBody DoctorProfileRequest req) {
         return profileService.updateDoctor(callerId, req);
     }

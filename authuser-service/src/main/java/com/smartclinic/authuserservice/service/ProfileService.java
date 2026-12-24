@@ -65,12 +65,12 @@ public class ProfileService {
     }
 
     private PatientProfile findPatient(String code) {
-        return patientRepository.findByUserUserCode(code)
+        return patientRepository.findByUser_UserCode(code)
                 .orElseThrow(() -> new NoSuchElementException("Patient not found: " + code));
     }
 
     private DoctorProfile findDoctor(String code) {
-        return doctorRepository.findByUserUserCode(code)
+        return doctorRepository.findByUser_UserCode(code)
                 .orElseThrow(() -> new NoSuchElementException("Doctor not found: " + code));
     }
 }

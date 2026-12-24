@@ -17,13 +17,14 @@ public class PatientController {
 
     @GetMapping("/{userId}")
     public PatientProfileResponse get(@PathVariable String userId,
-                                      @RequestHeader("X-User-Id") String callerId,
-                                      @RequestHeader("X-User-Role") String callerRole) {
+                                      @RequestHeader("User-Id") String callerId,
+                                      @RequestHeader("User-Role") String callerRole) {
         return profileService.getPatient(userId, callerId, callerRole);
     }
 
+    //patient can update self data
     @PutMapping("/me")
-    public PatientProfileResponse update(@RequestHeader("X-User-Id") String callerId,
+    public PatientProfileResponse update(@RequestHeader("User-Id") String callerId,
                                          @Valid @RequestBody PatientProfileRequest req) {
         return profileService.updatePatient(callerId, req);
     }

@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface PatientProfileRepository extends JpaRepository<PatientProfile, Long> {
     @EntityGraph(attributePaths = "user")   // load the user in the same query
-    Optional<PatientProfile> findByUserUserCode(String userCode);
+    Optional<PatientProfile> findByUser_UserCode(String userCode);
 }

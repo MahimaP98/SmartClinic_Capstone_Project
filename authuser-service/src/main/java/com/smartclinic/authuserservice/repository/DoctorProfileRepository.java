@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface DoctorProfileRepository extends JpaRepository<DoctorProfile, Long> {
 
     @EntityGraph(attributePaths = "user")
-    Optional<DoctorProfile> findByUserUserCode(String userCode);
+    Optional<DoctorProfile> findByUser_UserCode(String userCode);
 
     @EntityGraph(attributePaths = "user")
     Page<DoctorProfile> findBySpecializationIgnoreCase(String specialization, Pageable pageable);

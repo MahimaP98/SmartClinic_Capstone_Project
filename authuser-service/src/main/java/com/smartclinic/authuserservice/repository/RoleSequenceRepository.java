@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface RoleSequenceRepository extends JpaRepository<RoleSequence, Role> {
 
+    // Locks the row so two registrations never get the same number
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select s from RoleSequence s where s.role = :role")
     RoleSequence lockByRole(@Param("role") Role role);
