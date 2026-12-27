@@ -17,6 +17,8 @@
 
     <modules>
         <module>api-gateway</module>
+        <module>authuser-service</module>
+        <module>schedule-service</module>
     </modules>
 
     <properties>

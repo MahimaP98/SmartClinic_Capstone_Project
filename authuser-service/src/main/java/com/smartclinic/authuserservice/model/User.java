@@ -1,6 +1,7 @@
 package com.smartclinic.authuserservice.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -11,7 +12,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 20)
+    @Column( unique = true, length = 20)
     private String userCode;   // PT0001, DR0001, ST0001
 
     @Column(nullable = false)
@@ -24,6 +25,7 @@ public class User {
     private String password;   // BCrypt hash, never plain text
 
     private String phone;
+    private String specialization; // doctors only
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -80,6 +82,14 @@ public class User {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getSpecialization() {
+        return specialization;
+    }
+
+    public void setSpecialization(String specialization) {
+        this.specialization = specialization;
     }
 
     public Role getRole() {

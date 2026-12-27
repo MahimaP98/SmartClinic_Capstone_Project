@@ -1,7 +1,7 @@
 package com.smartclinic.authuserservice.model;
 
 public enum Role {
-    PATIENT("PT"), DOCTOR("DR"), STAFF("ST");
+    PATIENT("PAT"), DOCTOR("DOC"), STAFF("STF");
 
     private final String prefix;
 
@@ -9,7 +9,7 @@ public enum Role {
         this.prefix = prefix;
     }
 
-    public String getPrefix() {
-        return prefix;
+    public String userCode(Long id) {
+        return String.format("%s%04d", prefix, id);
     }
 }

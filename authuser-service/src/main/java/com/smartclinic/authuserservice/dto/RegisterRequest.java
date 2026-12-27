@@ -11,5 +11,5 @@ public record RegisterRequest(
         String phone,
         @NotNull(message = "Role is required") Role role,
         String specialization,   // required for DOCTOR
-        String staffCode) {      // required for DOCTOR and STAFF
+        String registrationCode) {      // required for DOCTOR and STAFF
 }
