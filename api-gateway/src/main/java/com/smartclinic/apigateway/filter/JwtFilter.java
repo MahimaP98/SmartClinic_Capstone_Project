@@ -82,13 +82,11 @@ public class JwtFilter extends GenericFilterBean {
     private boolean isAllowed(String method, String path, String role) {
         boolean read = "GET".equalsIgnoreCase(method);
 
-        if (path.equals("/api/doctors/me"))        return role.equals("DOCTOR");
-        if (path.equals("/api/patients/me"))       return role.equals("PATIENT");
-        if (path.startsWith("/api/schedule"))      return read || role.equals("DOCTOR") || role.equals("STAFF");
-        if (path.startsWith("/api/clinical"))      return role.equals("DOCTOR") || role.equals("STAFF");
-        if (path.startsWith("/api/prescriptions")) return read || role.equals("DOCTOR");
-        if (path.startsWith("/api/briefing"))      return role.equals("DOCTOR");
+        if (path.startsWith("/api/records"))       return role.equals("DOCTOR");
+        if (path.startsWith("/api/prescriptions")) return role.equals("DOCTOR") || read && role.equals("PATIENT");
+        if (path.startsWith("/api/insights"))      return role.equals("DOCTOR");
         if (path.startsWith("/api/reports"))       return role.equals("STAFF");
+        if (path.startsWith("/api/notifications")) return read;
         return true;
     }
 
