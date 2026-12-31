@@ -20,6 +20,7 @@
         <module>authuser-service</module>
         <module>appointment-service</module>
         <module>medical-record-service</module>
+        <module>notification-service</module>
     </modules>
 
     <properties>

@@ -10,9 +10,11 @@
         <module name="authuser-service" />
         <module name="appointment-service" />
         <module name="medical-record-service" />
+        <module name="notification-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="insights-service" target="21" />
       <module name="schedule-service" target="21" />
     </bytecodeTargetLevel>
   </component>
@@ -22,6 +24,7 @@
       <module name="appointment-service" options="-parameters" />
       <module name="authuser-service" options="-parameters" />
       <module name="medical-record-service" options="-parameters" />
+      <module name="notification-service" options="-parameters" />
       <module name="schedule-service" options="-parameters" />
     </option>
   </component>
