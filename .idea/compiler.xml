@@ -9,6 +9,7 @@
         <module name="api-gateway" />
         <module name="authuser-service" />
         <module name="appointment-service" />
+        <module name="medical-record-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -20,6 +21,7 @@
       <module name="api-gateway" options="-parameters" />
       <module name="appointment-service" options="-parameters" />
       <module name="authuser-service" options="-parameters" />
+      <module name="medical-record-service" options="-parameters" />
       <module name="schedule-service" options="-parameters" />
     </option>
   </component>
